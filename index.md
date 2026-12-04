@@ -20,11 +20,11 @@ Os temas vão de **red team** e análise de vulnerabilidades a **bug bounty**, a
 
 ### CVEs publicadas
 
-Vulnerabilidades que reportei de forma responsável e que receberam identificadores **CVE** oficiais — todas no **pgAdmin 4** (ferramenta de administração do PostgreSQL):
+Vulnerabilidades que reportei de forma responsável e que receberam identificadores **CVE** oficiais — seis no **pgAdmin 4** (ferramenta de administração do PostgreSQL) e uma no plugin **SupportCandy** para WordPress:
 
-<span class="badge crit">9.3 Stored XSS</span> <span class="badge crit">9.0 RCE</span> <span class="badge high">8.1 Path Traversal</span> <span class="badge high">7.0 RCE</span> <span class="badge med">6.5 Auth Bypass</span> <span class="badge low">3.5 HTML Injection</span>
+<span class="badge crit">9.3 Stored XSS</span> <span class="badge crit">9.0 RCE</span> <span class="badge high">8.1 Path Traversal</span> <span class="badge high">7.2 Stored XSS</span> <span class="badge high">7.0 RCE</span> <span class="badge med">6.5 Auth Bypass</span> <span class="badge low">3.5 HTML Injection</span>
 
-→ [Leia a análise técnica completa das 6 CVEs](articles/cves/cves-pgadmin.md)
+→ [As 6 CVEs do pgAdmin 4](articles/cves/cves-pgadmin.md) · [CVE-2026-133411 no SupportCandy](articles/cves/cve-2026-133411-stored-xss-supportcandy.md)
 
 </div>
 
@@ -52,6 +52,11 @@ Vulnerabilidades que reportei de forma responsável e que receberam identificado
 
 7. [CVE-2026-12047 — HTML injection no módulo Cloud Deployment](articles/cves/cve-2026-12047-html-injection-cloud.md) <span class="badge low">3.5 BAIXA</span>
     - Texto de exceções dos SDKs de nuvem era refletido sem escape no Cloud Wizard, permitindo injeção de HTML.
+
+### SupportCandy (WordPress)
+
+1. [CVE-2026-133411 — Stored XSS não autenticado via anexo de chamado](articles/cves/cve-2026-133411-stored-xss-supportcandy.md) <span class="badge high">7.2 ALTA</span>
+    - No plugin de helpdesk SupportCandy, um visitante sem conta injeta script por um anexo de chamado. Afeta todas as versões até a 3.5.6; a correção entrou na 3.5.7. Publicada em 2 de dezembro de 2026, com crédito de *finder*.
 
 ## Análise estática de Malware
 
