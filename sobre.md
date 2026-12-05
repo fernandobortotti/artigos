@@ -25,7 +25,11 @@ Este blog é o meu caderno público: aqui eu documento pesquisas, técnicas, *wr
 
 ## CVEs publicadas
 
-Algumas das vulnerabilidades que reportei de forma responsável e que foram reconhecidas oficialmente com identificadores CVE. Todas no **pgAdmin 4** (a ferramenta de administração do PostgreSQL), creditadas via CNA do projeto PostgreSQL:
+Algumas das vulnerabilidades que reportei de forma responsável e que foram reconhecidas oficialmente com identificadores CVE.
+
+### pgAdmin 4
+
+Seis falhas na ferramenta de administração do PostgreSQL, creditadas via CNA do projeto PostgreSQL:
 
 <div class="post-list" markdown="1">
 
@@ -41,6 +45,18 @@ Algumas das vulnerabilidades que reportei de forma responsável e que foram reco
 </div>
 
 Veja também a [visão geral consolidada das 6 CVEs](articles/cves/cves-pgadmin.md).
+
+### SupportCandy (WordPress)
+
+Falha de stored XSS não autenticado no plugin de helpdesk, creditada via CNA da Wordfence. Publicada em 2 de dezembro de 2026.
+
+<div class="post-list" markdown="1">
+
+| CVE | Tipo | Severidade | Análise |
+|-----|------|------------|---------|
+| [CVE-2026-133411](https://www.cve.org/CVERecord?id=CVE-2026-133411) | Stored XSS | <span class="badge high">7.2 ALTA</span> | [ler](articles/cves/cve-2026-133411-stored-xss-supportcandy.md) |
+
+</div>
 
 > Busca oficial: [cve.org → "bortotti"](https://www.cve.org/CVERecord/SearchResults?query=bortotti)
 
