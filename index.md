@@ -20,11 +20,11 @@ Os temas vão de **red team** e análise de vulnerabilidades a **bug bounty**, a
 
 ### CVEs publicadas
 
-Vulnerabilidades que reportei de forma responsável e que receberam identificadores **CVE** oficiais — seis no **pgAdmin 4** (ferramenta de administração do PostgreSQL) e uma no plugin **SupportCandy** para WordPress:
+Vulnerabilidades que reportei de forma responsável e que receberam identificadores **CVE** oficiais — seis no **pgAdmin 4** e três em plugins WordPress (**SupportCandy**, **GiveWP** e **Simply Schedule Appointments**):
 
-<span class="badge crit">9.3 Stored XSS</span> <span class="badge crit">9.0 RCE</span> <span class="badge high">8.1 Path Traversal</span> <span class="badge high">7.2 Stored XSS</span> <span class="badge high">7.0 RCE</span> <span class="badge med">6.5 Auth Bypass</span> <span class="badge low">3.5 HTML Injection</span>
+<span class="badge crit">9.3 Stored XSS</span> <span class="badge crit">9.0 RCE</span> <span class="badge high">8.1 Path Traversal</span> <span class="badge high">7.2 Stored XSS</span> <span class="badge high">7.0 RCE</span> <span class="badge med">6.5 Auth Bypass</span> <span class="badge med">5.4 Broken Access Control</span> <span class="badge med">5.3 Broken Access Control</span> <span class="badge low">3.5 HTML Injection</span>
 
-→ [As 6 CVEs do pgAdmin 4](articles/cves/cves-pgadmin.md) · [CVE-2026-133411 no SupportCandy](articles/cves/cve-2026-133411-stored-xss-supportcandy.md)
+→ [As 6 CVEs do pgAdmin 4](articles/cves/cves-pgadmin.md) · [SupportCandy](articles/cves/cve-2026-133411-stored-xss-supportcandy.md) · [GiveWP](articles/cves/cve-2026-141048-givewp-recibo-sem-auth.md) · [Simply Schedule Appointments](articles/cves/cve-2026-138497-ssa-agendamentos.md)
 
 </div>
 
@@ -57,6 +57,16 @@ Vulnerabilidades que reportei de forma responsável e que receberam identificado
 
 1. [CVE-2026-133411 — Stored XSS não autenticado via anexo de chamado](articles/cves/cve-2026-133411-stored-xss-supportcandy.md) <span class="badge high">7.2 ALTA</span>
     - No plugin de helpdesk SupportCandy, um visitante sem conta injeta script por um anexo de chamado. Afeta todas as versões até a 3.5.6; a correção entrou na 3.5.7. Publicada em 2 de dezembro de 2026, com crédito de *finder*.
+
+### GiveWP (WordPress)
+
+1. [CVE-2026-141048 — Leitura de recibo de doação sem autenticação](articles/cves/cve-2026-141048-givewp-recibo-sem-auth.md) <span class="badge med">5.3 MÉDIA</span>
+    - Um visitante sem conta lia recibos de doação no GiveWP. Afeta as versões anteriores à 4.20.0.1. Creditada via CNA da Patchstack; o registro no cve.org é de 5 de dezembro de 2026.
+
+### Simply Schedule Appointments (WordPress)
+
+1. [CVE-2026-138497 — Acesso aos agendamentos de outro cliente](articles/cves/cve-2026-138497-ssa-agendamentos.md) <span class="badge med">5.4 MÉDIA</span>
+    - Um usuário autenticado de baixo privilégio alcançava agendamentos de outro cliente limpando o e-mail da própria conta antes de trocá-lo. Corrigida na 1.6.13.13. Creditada via CNA da Patchstack.
 
 ## Análise estática de Malware
 

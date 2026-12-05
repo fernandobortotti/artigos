@@ -58,6 +58,30 @@ Falha de stored XSS não autenticado no plugin de helpdesk, creditada via CNA da
 
 </div>
 
+### GiveWP (WordPress)
+
+Leitura de recibo de doação sem autenticação, creditada via CNA da Patchstack. O registro no cve.org é de 5 de dezembro de 2026.
+
+<div class="post-list" markdown="1">
+
+| CVE | Tipo | Severidade | Análise |
+|-----|------|------------|---------|
+| [CVE-2026-141048](https://www.cve.org/CVERecord?id=CVE-2026-141048) | Autorização ausente | <span class="badge med">5.3 MÉDIA</span> | [ler](articles/cves/cve-2026-141048-givewp-recibo-sem-auth.md) |
+
+</div>
+
+### Simply Schedule Appointments (WordPress)
+
+Acesso aos agendamentos de outro cliente, creditada via CNA da Patchstack. O registro no cve.org é de 5 de dezembro de 2026.
+
+<div class="post-list" markdown="1">
+
+| CVE | Tipo | Severidade | Análise |
+|-----|------|------------|---------|
+| [CVE-2026-138497](https://www.cve.org/CVERecord?id=CVE-2026-138497) | Autorização ausente | <span class="badge med">5.4 MÉDIA</span> | [ler](articles/cves/cve-2026-138497-ssa-agendamentos.md) |
+
+</div>
+
 > Busca oficial: [cve.org → "bortotti"](https://www.cve.org/CVERecord/SearchResults?query=bortotti)
 
 ## Contato

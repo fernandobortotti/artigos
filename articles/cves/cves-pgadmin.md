@@ -4,7 +4,7 @@
 
 Este artigo reúne um conjunto de vulnerabilidades que reportei de forma responsável (*coordinated disclosure*) no [pgAdmin 4](https://www.pgadmin.org/), a ferramenta de administração e desenvolvimento mais utilizada para o banco de dados PostgreSQL. As falhas foram triadas e corrigidas pela CNA do projeto PostgreSQL e publicadas oficialmente no [cve.org](https://www.cve.org/CVERecord/SearchResults?query=bortotti).
 
-As seis falhas abaixo são do pgAdmin 4. Fora deste conjunto, a [CVE-2026-133411](cve-2026-133411-stored-xss-supportcandy.md) é um stored XSS não autenticado no plugin SupportCandy para WordPress.
+As seis falhas abaixo são do pgAdmin 4. As CVEs em plugins WordPress estão na [página inicial](../../index.md) e na [página Sobre](../../sobre.md).
 
 O objetivo aqui é documentar, em português, a natureza técnica de cada vulnerabilidade, o impacto, as versões afetadas e como cada uma foi corrigida. Acredito que mostrar o raciocínio por trás de cada falha ajuda outros pesquisadores a desenvolverem o olhar para esse tipo de problema — em especial os clássicos de aplicações web em Python: desserialização insegura, *path traversal*, autenticação ausente e *cross-site scripting*.
 
