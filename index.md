@@ -68,6 +68,11 @@ Vulnerabilidades que reportei de forma responsável e que receberam identificado
 1. [CVE-2026-138497 — Acesso aos agendamentos de outro cliente](articles/cves/cve-2026-138497-ssa-agendamentos.md) <span class="badge med">5.4 MÉDIA</span>
     - Um usuário autenticado de baixo privilégio alcançava agendamentos de outro cliente limpando o e-mail da própria conta antes de trocá-lo. Corrigida na 1.6.13.13. Creditada via CNA da Patchstack.
 
+## Red team e purple team
+
+1. [Purple Team com MITRE Caldera no FreeBSD: a pesquisa por trás da palestra](articles/purple-team-caldera-freebsd/purple-team-caldera-freebsd.md)
+    - Os bastidores da palestra na BHack Conference 2026: o FreeBSD como plataforma de red team, o laboratório BSDCorp, a operação de oito passos no MITRE Caldera, o que o ARTEX e o RedOps encontraram e o que só apareceu ao automatizar tudo.
+
 ## Análise estática de Malware
 
 1. [Análise estática de uma variante do Agent Tesla](articles/analise-malware/analise_estatica_agenttesla.md)
