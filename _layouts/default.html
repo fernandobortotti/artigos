@@ -11,6 +11,7 @@
 
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
+    <script>document.documentElement.classList.add("js");</script>
 
 {% seo %}
   </head>
@@ -45,7 +46,7 @@
           <span class="prompt-sign">$</span> cat /etc/motd
         </p>
         <p>
-          <strong>{{ site.title }}</strong> &mdash; {{ site.description }}
+          <strong>{{ site.title }}</strong> &middot; {{ site.description }}
         </p>
         <p class="footer-social">
           {% if site.github_user %}<a href="https://github.com/{{ site.github_user }}" rel="noopener" target="_blank">github</a>{% endif %}
@@ -59,5 +60,6 @@
       </div>
     </footer>
 
+    <script src="{{ '/assets/js/terminal.js?v=' | append: site.github.build_revision | relative_url }}" defer></script>
   </body>
 </html>

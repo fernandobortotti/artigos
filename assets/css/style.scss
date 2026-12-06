@@ -127,6 +127,53 @@ body {
   50% { opacity: 0; }
 }
 
+/* ---------- Terminal digitando (blocos .hero.digitando, ex.: página Sobre) ---------- */
+
+/* Até o terminal.js assumir, o bloco fica invisível para o texto completo não
+   piscar antes da digitação. Se o script não rodar, ele aparece depois de 2 s. */
+.js .hero.digitando:not(.term-pronto) {
+  visibility: hidden;
+  animation: term-fallback 0s linear 2s forwards;
+}
+
+@keyframes term-fallback {
+  to { visibility: visible; }
+}
+
+.term-oculto {
+  display: none;
+}
+
+.term-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--green);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* Enquanto digita, o cursor fica fixo, como num terminal de verdade. */
+.term-digitando .term-cursor {
+  animation: none;
+}
+
+.hero .term-novo {
+  margin: 12px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero.digitando:not(.term-pronto) {
+    visibility: visible;
+    animation: none;
+  }
+
+  .term-cursor {
+    animation: none;
+  }
+}
+
 /* ---------- Caixas de destaque ---------- */
 
 .callout {
