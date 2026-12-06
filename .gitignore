@@ -5,3 +5,6 @@ _site/
 Gemfile.lock
 .bundle/
 vendor/
+
+# Configuração local do Claude Code (nunca publicar)
+.claude/
