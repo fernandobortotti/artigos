@@ -40,9 +40,11 @@ body {
 
 /* ---------- Header / Nav ---------- */
 
+/* O header só leva título e descrição; a linha tracejada fica com a barra do menu. */
 .site-header {
-  border-bottom: 1px dashed var(--border-strong);
-  margin-bottom: 28px;
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 6px;
 }
 
 #a-title h1 {
@@ -53,7 +55,24 @@ body {
   color: var(--muted);
   font-size: 16px;
   font-weight: 400;
-  margin-bottom: 16px;
+  margin-bottom: 6px;
+}
+
+/* A barra do menu acompanha a rolagem; as âncoras descontam a altura dela. */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 10px 0;
+  margin-bottom: 28px;
+  background: rgba(13, 15, 12, 0.94);
+  border-bottom: 1px dashed var(--border-strong);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+html {
+  scroll-padding-top: 72px;
 }
 
 .site-nav {
@@ -85,6 +104,43 @@ body {
 .site-nav .nav-github {
   color: var(--link);
   margin-left: auto;
+}
+
+.nav-bar .site-nav {
+  margin-top: 0;
+}
+
+/* Página atual (aria-current="page") ou seção atual, como um write-up dentro de cves. */
+.site-nav a[aria-current] {
+  border-color: var(--green);
+  background: rgba(181, 232, 83, 0.16);
+}
+
+/* ---------- Trilha (breadcrumb) no topo dos artigos ---------- */
+
+.trilha {
+  margin: -6px 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.trilha a {
+  color: var(--green-soft);
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.trilha a:hover {
+  text-decoration: underline;
+}
+
+.trilha .sep {
+  margin: 0 7px;
+  color: var(--border-strong);
+}
+
+.trilha [aria-current] {
+  color: #eaeaea;
 }
 
 /* ---------- Hero (home) ---------- */
@@ -356,6 +412,381 @@ a .badge { text-decoration: none; }
   box-shadow: 0 0 8px rgba(181, 232, 83, 0.25);
 }
 
+/* ---------- Seções da home ---------- */
+
+.secao {
+  margin: 0 0 40px;
+}
+
+.secao-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  border-bottom: 1px dashed var(--border);
+}
+
+#main_content .secao-topo h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+#main_content .secao-topo h2::before {
+  content: "// ";
+  color: var(--green-soft);
+}
+
+.secao-topo a {
+  font-size: 13px;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+.intro {
+  max-width: 80ch;
+}
+
+.nota {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- Números do hero (CVEs, artigos, palestras) ---------- */
+
+.hero .hero-texto {
+  max-width: 78ch;
+}
+
+.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 36px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numeros li {
+  list-style: none;
+  list-style-image: none;
+}
+
+.numeros a {
+  display: flex;
+  flex-direction: column;
+  color: var(--muted);
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.numeros strong {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--green);
+}
+
+.numeros span {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.numeros a:hover span {
+  color: var(--green);
+  text-decoration: underline;
+}
+
+/* ---------- Resumo por severidade (barra fina + legenda) ---------- */
+
+.sev-resumo {
+  margin: 0 0 18px;
+}
+
+/* Cada parte é um bloco com as pontas arredondadas e 2 px de fundo entre elas. */
+.sev-barra {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin: 0 0 10px;
+}
+
+.sev-parte {
+  flex: 1 1 0;
+  min-width: 8px;
+  border-radius: 4px;
+}
+
+.sev-parte.crit, .sev-ponto.crit { background: var(--crit); }
+.sev-parte.high, .sev-ponto.high { background: var(--high); }
+.sev-parte.med,  .sev-ponto.med  { background: var(--med); }
+.sev-parte.low,  .sev-ponto.low  { background: var(--low); }
+
+.sev-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+  list-style: none;
+}
+
+.sev-legenda li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+  list-style-image: none;
+}
+
+.sev-ponto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ---------- Cartões (CVEs e palestras) ---------- */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+  margin: 0 0 24px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  background: var(--panel-solid);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 10px rgba(181, 232, 83, 0.12);
+}
+
+.card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+
+.card-id {
+  color: #eaeaea;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+#main_content .card-titulo {
+  margin: 0 0 6px;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.card-titulo a {
+  color: var(--green);
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.card-titulo a:hover {
+  text-decoration: underline;
+}
+
+/* O link do título cobre o cartão inteiro; os links do rodapé ficam por cima dele. */
+.card-titulo a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 6px;
+}
+
+.card-alvo {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.card-resumo {
+  flex: 1;
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #c8cfc8;
+}
+
+.card-pe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card-pe a {
+  position: relative;
+  z-index: 1;
+  text-shadow: none;
+}
+
+.card-links {
+  justify-content: flex-start;
+  font-size: 13px;
+}
+
+.lista-palestras {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+
+/* ---------- Filtro por categoria ---------- */
+
+.filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.filtro button {
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.filtro button:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.filtro button[aria-pressed="true"] {
+  color: var(--bg);
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.filtro .n {
+  margin-left: 3px;
+  opacity: 0.7;
+}
+
+.filtro-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Lista de artigos (home) ---------- */
+
+.lista-artigos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-artigos li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 4px 18px;
+  padding: 14px 0;
+  list-style: none;
+  list-style-image: none;
+  border-bottom: 1px dashed var(--border);
+}
+
+.lista-artigos .tag {
+  align-self: start;
+  justify-self: start;
+  margin-top: 2px;
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.lista-artigos a {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.lista-artigos a:hover {
+  text-decoration: underline;
+}
+
+.lista-artigos p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Foco, itens escondidos e movimento ---------- */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Garante que o atributo hidden vença os display: flex/grid acima. */
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .post-list ul li,
+  .site-nav a,
+  .footer-social a,
+  .filtro button {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-within,
+  .post-list ul li:hover {
+    transform: none;
+  }
+}
+
 /* ---------- Responsivo ---------- */
 
 @media (max-width: 600px) {
@@ -365,5 +796,28 @@ a .badge { text-decoration: none; }
   .hero,
   .callout {
     padding: 16px 16px;
+  }
+
+  /* No celular o menu fica numa linha só; o rodapé continua com o link do GitHub. */
+  .nav-bar .site-nav {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-bar .site-nav a {
+    flex: none;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+  .nav-bar .nav-github {
+    display: none;
+  }
+
+  .numeros {
+    gap: 8px 26px;
+  }
+  .lista-artigos li {
+    grid-template-columns: 1fr;
   }
 }

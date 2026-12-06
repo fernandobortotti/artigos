@@ -1,0 +1,25 @@
+---
+layout: default
+title: Página não encontrada
+permalink: /404.html
+sitemap: false
+---
+<div class="hero digitando">
+  <p class="prompt">cd <span class="caminho-404">{{ site.baseurl }}/pagina-inexistente</span></p>
+  <p>bash: cd: <span class="caminho-404">{{ site.baseurl }}/pagina-inexistente</span>: Arquivo ou diretório inexistente</p>
+</div>
+<script>
+  // Mostra o endereço pedido. textContent não interpreta HTML, então o caminho
+  // aparece como texto puro, mesmo que alguém monte uma URL maliciosa.
+  (function () {
+    var caminho = window.location.pathname;
+    try { caminho = decodeURIComponent(caminho); } catch (e) { /* mantém o caminho como veio */ }
+    Array.prototype.forEach.call(document.querySelectorAll(".caminho-404"), function (el) {
+      el.textContent = caminho;
+    });
+  })();
+</script>
+
+<p>Erro 404: essa página não existe ou mudou de endereço.</p>
+
+<p>Tente por aqui: <a href="{{ '/' | relative_url }}">~/home</a> &middot; <a href="{{ '/cves/' | relative_url }}">~/cves</a> &middot; <a href="{{ '/palestras/' | relative_url }}">~/palestras</a> &middot; <a href="{{ '/sobre.html' | relative_url }}">~/sobre</a></p>

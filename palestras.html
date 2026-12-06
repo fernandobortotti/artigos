@@ -1,0 +1,32 @@
+---
+layout: default
+title: Palestras
+permalink: /palestras/
+description: Palestras de Fernando Bortotti, com slides e laboratórios abertos no GitHub.
+---
+<h1>Palestras</h1>
+
+<p class="intro">Pesquisa levada para eventos. Slides, laboratórios e código ficam abertos no <a href="https://github.com/fernandobortotti/palestras-eventos" rel="noopener" target="_blank">repositório de palestras &#8599;</a>.</p>
+
+<div class="lista-palestras">
+  {%- for p in site.data.palestras %}
+  <article class="card">
+    <div class="card-topo"><span class="card-id">{{ p.evento }}</span></div>
+    <h3 class="card-titulo">{{ p.titulo }}</h3>
+    {%- if p.com %}
+    <p class="card-alvo">com {{ p.com }}</p>
+    {%- endif %}
+    <p class="card-resumo">{{ p.resumo }}</p>
+    <div class="card-pe card-links">
+      {%- for l in p.links %}
+      {%- assign inicio = l.url | slice: 0 %}
+      {%- if inicio == "/" %}
+      <a href="{{ l.url | relative_url }}">{{ l.rotulo }}</a>
+      {%- else %}
+      <a href="{{ l.url }}" rel="noopener" target="_blank">{{ l.rotulo }} &#8599;</a>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </article>
+  {%- endfor %}
+</div>

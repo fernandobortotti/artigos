@@ -1,0 +1,7 @@
+# Rótulo e classe de cor de cada severidade, na ordem em que aparecem nos resumos.
+# As cores ficam em assets/css/style.scss (.badge.crit, .badge.high, .badge.med, .badge.low).
+
+critica: { classe: crit, rotulo: crítica, plural: críticas }
+alta:    { classe: high, rotulo: alta,    plural: altas }
+media:   { classe: med,  rotulo: média,   plural: médias }
+baixa:   { classe: low,  rotulo: baixa,   plural: baixas }

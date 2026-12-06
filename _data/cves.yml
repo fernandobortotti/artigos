@@ -1,0 +1,119 @@
+# Fonte única das CVEs do site. A página /cves/, os destaques e os contadores da home e a
+# página Sobre leem daqui: para incluir uma CVE nova, basta acrescentar um item.
+#
+# A ordem do arquivo não importa: as páginas ordenam pela nota CVSS, da maior para a menor.
+#
+# grupo: alvo usado no filtro da página /cves/ (pgAdmin 4 | WordPress)
+# cvss: nota CVSS 3.1 publicada pela CNA no registro oficial (cve.org).
+# severidade: critica | alta | media | baixa (rótulos e cores em _data/severidades.yml)
+# artigo: endereço do write-up dentro do site (sem o /artigos do baseurl). Se ainda não
+#   houver write-up, deixe o campo de fora: o cartão leva ao registro no cve.org.
+
+- id: CVE-2026-12048
+  produto: pgAdmin 4
+  grupo: pgAdmin 4
+  titulo: Stored XSS via `html-react-parser`
+  resumo: Um servidor PostgreSQL malicioso, ou um objeto com nome forjado, injeta HTML arbitrário na interface do pgAdmin e abre caminho para phishing dentro da própria ferramenta.
+  cvss: 9.3
+  severidade: critica
+  cna: PostgreSQL
+  publicada: 2026-06-18
+  artigo: /articles/cves/cve-2026-12048-stored-xss-html-react-parser.html
+
+- id: CVE-2026-12046
+  produto: pgAdmin 4
+  grupo: pgAdmin 4
+  titulo: RCE pré-autenticado no SQL Editor
+  resumo: Duas rotas sem `@pga_login_required` chegam a um `pickle.loads` sobre dados de sessão, abrindo caminho para execução remota de código sem login.
+  cvss: 9.0
+  severidade: critica
+  cna: PostgreSQL
+  publicada: 2026-06-18
+  artigo: /articles/cves/cve-2026-12046-rce-sqleditor-sem-auth.html
+
+- id: CVE-2026-7819
+  produto: pgAdmin 4
+  grupo: pgAdmin 4
+  titulo: Escrita arbitrária via symlink no File Manager
+  resumo: O uso de `abspath` em vez de `realpath` permite escapar do diretório de armazenamento por link simbólico e escrever em qualquer caminho acessível ao processo.
+  cvss: 8.1
+  severidade: alta
+  cna: PostgreSQL
+  publicada: 2026-05-11
+  artigo: /articles/cves/cve-2026-7819-path-traversal-symlink.html
+
+- id: CVE-2026-133411
+  produto: SupportCandy (WordPress)
+  grupo: WordPress
+  titulo: Stored XSS não autenticado via anexo de chamado
+  resumo: Um visitante sem conta injeta script no plugin de helpdesk por um anexo de chamado. Afeta as versões até a 3.5.6; a correção entrou na 3.5.7.
+  cvss: 7.2
+  severidade: alta
+  cna: Wordfence
+  publicada: 2026-12-02
+  artigo: /articles/cves/cve-2026-133411-stored-xss-supportcandy.html
+
+- id: CVE-2026-136026
+  produto: GiveWP (WordPress)
+  grupo: WordPress
+  titulo: Stored XSS não autenticado via endereço do doador
+  resumo: Um visitante sem conta grava script no endereço de um doador, e ele executa quando um administrador abre o XML da API legada do plugin. Afeta as versões anteriores à 4.20.0.
+  cvss: 7.1
+  severidade: alta
+  cna: Patchstack
+  publicada: 2026-12-05
+
+- id: CVE-2026-7818
+  produto: pgAdmin 4
+  grupo: pgAdmin 4
+  titulo: RCE via desserialização insegura de sessões
+  resumo: O gerenciador de sessões desserializava arquivos com `pickle` antes de qualquer verificação de integridade HMAC.
+  cvss: 7.0
+  severidade: alta
+  cna: PostgreSQL
+  publicada: 2026-05-11
+  artigo: /articles/cves/cve-2026-7818-desserializacao-sessao.html
+
+- id: CVE-2026-7820
+  produto: pgAdmin 4
+  grupo: pgAdmin 4
+  titulo: Bypass do bloqueio de conta
+  resumo: A rota `/login` padrão do Flask-Security ignorava a coluna `locked`, derrotando a proteção contra força bruta.
+  cvss: 6.5
+  severidade: media
+  cna: PostgreSQL
+  publicada: 2026-05-11
+  artigo: /articles/cves/cve-2026-7820-bypass-lockout.html
+
+- id: CVE-2026-138497
+  produto: Simply Schedule Appointments (WordPress)
+  grupo: WordPress
+  titulo: Acesso aos agendamentos de outro cliente
+  resumo: Um usuário de baixo privilégio chegava aos agendamentos de outro cliente limpando o e-mail da própria conta antes de trocá-lo. Corrigida na 1.6.13.13.
+  cvss: 5.4
+  severidade: media
+  cna: Patchstack
+  publicada: 2026-12-05
+  artigo: /articles/cves/cve-2026-138497-ssa-agendamentos.html
+
+- id: CVE-2026-141048
+  produto: GiveWP (WordPress)
+  grupo: WordPress
+  titulo: Leitura de recibo de doação sem autenticação
+  resumo: Um visitante sem conta lia recibos de doação no GiveWP. Afeta as versões anteriores à 4.20.0.1.
+  cvss: 5.3
+  severidade: media
+  cna: Patchstack
+  publicada: 2026-12-05
+  artigo: /articles/cves/cve-2026-141048-givewp-recibo-sem-auth.html
+
+- id: CVE-2026-12047
+  produto: pgAdmin 4
+  grupo: pgAdmin 4
+  titulo: HTML injection no módulo Cloud Deployment
+  resumo: O texto de exceções dos SDKs de nuvem era refletido sem escape no Cloud Wizard, permitindo injeção de HTML.
+  cvss: 3.5
+  severidade: baixa
+  cna: PostgreSQL
+  publicada: 2026-06-18
+  artigo: /articles/cves/cve-2026-12047-html-injection-cloud.html

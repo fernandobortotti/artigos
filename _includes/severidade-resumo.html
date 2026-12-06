@@ -1,0 +1,26 @@
+{%- comment -%}
+  Resumo das CVEs por severidade: uma barra fina, proporcional, e a legenda com a
+  contagem de cada nível. A barra é só reforço visual; quem identifica cada parte
+  é o texto da legenda (amarelo e verde se confundem para quem tem protanopia).
+  Uso: {% include severidade-resumo.html %}
+{%- endcomment -%}
+<div class="sev-resumo">
+  <div class="sev-barra" aria-hidden="true">
+    {%- for s in site.data.severidades -%}
+      {%- assign sev_n = site.data.cves | where: "severidade", s[0] | size -%}
+      {%- if sev_n > 0 -%}
+        {%- if sev_n == 1 -%}{%- assign sev_nome = s[1].rotulo -%}{%- else -%}{%- assign sev_nome = s[1].plural -%}{%- endif %}
+    <span class="sev-parte {{ s[1].classe }}" style="flex-grow: {{ sev_n }}" title="{{ sev_n }} {{ sev_nome }}"></span>
+      {%- endif -%}
+    {%- endfor %}
+  </div>
+  <ul class="sev-legenda">
+    {%- for s in site.data.severidades -%}
+      {%- assign sev_n = site.data.cves | where: "severidade", s[0] | size -%}
+      {%- if sev_n > 0 -%}
+        {%- if sev_n == 1 -%}{%- assign sev_nome = s[1].rotulo -%}{%- else -%}{%- assign sev_nome = s[1].plural -%}{%- endif %}
+    <li><span class="sev-ponto {{ s[1].classe }}" aria-hidden="true"></span>{{ sev_n }} {{ sev_nome }}</li>
+      {%- endif -%}
+    {%- endfor %}
+  </ul>
+</div>

@@ -1,0 +1,20 @@
+{%- comment -%}
+  Trilha de navegação (breadcrumb) no topo de cada artigo, montada a partir do
+  endereço da página e dos dados de _data/cves.yml e _data/artigos.yml.
+{%- endcomment -%}
+{%- if page.url contains "/articles/" -%}
+<nav class="trilha" aria-label="Você está em">
+  <a href="{{ '/' | relative_url }}">~</a><span class="sep" aria-hidden="true">/</span>
+  {%- if page.url contains "/articles/cves/" -%}
+    {%- assign trilha_cve = site.data.cves | where: "artigo", page.url | first %}
+  <a href="{{ '/cves/' | relative_url }}">cves</a><span class="sep" aria-hidden="true">/</span>
+  <span aria-current="page">{% if trilha_cve %}{{ trilha_cve.id }}{% else %}visão geral{% endif %}</span>
+  {%- else -%}
+    {%- assign trilha_art = site.data.artigos | where: "url", page.url | first %}
+  <a href="{{ '/' | relative_url }}#artigos">artigos</a>
+    {%- if trilha_art -%}
+  <span class="sep" aria-hidden="true">/</span><a href="{{ '/' | relative_url }}?f={{ trilha_art.categoria | slugify }}#artigos">{{ trilha_art.categoria }}</a>
+    {%- endif -%}
+  {%- endif %}
+</nav>
+{%- endif -%}

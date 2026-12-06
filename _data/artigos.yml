@@ -1,0 +1,37 @@
+# Artigos do site, exceto os write-ups de CVE (esses vêm de _data/cves.yml).
+# A home lista daqui; a ordem do arquivo é a ordem de exibição (mais recentes primeiro).
+
+- titulo: "Purple Team com MITRE Caldera no FreeBSD: a pesquisa por trás da palestra"
+  categoria: red team
+  url: /articles/purple-team-caldera-freebsd/purple-team-caldera-freebsd.html
+  resumo: "Os bastidores da palestra na BHack Conference 2026: o FreeBSD como plataforma de red team, o laboratório BSDCorp, a operação de oito passos no MITRE Caldera e o que o ARTEX e o RedOps encontraram."
+
+- titulo: Análise estática de uma variante do Agent Tesla
+  categoria: malware
+  url: /articles/analise-malware/analise_estatica_agenttesla.html
+  resumo: "Análise estática que disseca as camadas de ofuscação e a cadeia de carregamento de uma variante do Agent Tesla, sem executar o malware."
+
+- titulo: "Ensaio sobre campanha de phishing direcionada a Pessoa Jurídica (PJ) no Brasil, parte I"
+  categoria: ensaio
+  url: /articles/ensaio-sobre-campanha-phishing-contra-pj/ensaio.html
+  resumo: "Mapeamento de uma campanha de phishing contra empresas no Brasil, que começa com e-mails falsos de órgãos municipais e termina com uma extensão maliciosa no Chrome que rouba credenciais e dados."
+
+- titulo: Possível vulnerabilidade no Steam Remote Play
+  categoria: bug bounty
+  url: /articles/steam/steamRemote.html
+  resumo: "Análise de uma possível vulnerabilidade no Steam Remote Play: como a falha pode ser explorada e as medidas de mitigação."
+
+- titulo: SQL Injection Time-Based Blind
+  categoria: bug bounty
+  url: /articles/bughunt/SQLiTimeBasedBlind.html
+  resumo: "Exploração de um SQL Injection Time-Based Blind encontrado na API de um programa privado de bug bounty."
+
+- titulo: Resolução da máquina Different CTF
+  categoria: ctf
+  url: /articles/tryhackme/DifferentCTF.html
+  resumo: "Solução da máquina do TryHackMe explorando o PwnKit para escalação de privilégio."
+
+- titulo: Redirecionamento de tráfego para o Burp Suite
+  categoria: dica
+  url: /articles/burp/redirectBurp.html
+  resumo: "Como redirecionar o tráfego de uma interface para o Burp Suite e analisar requisições de ferramentas e scripts que normalmente passariam despercebidas."

@@ -1,0 +1,30 @@
+{%- comment -%}
+  Cartão de uma CVE (dados de _data/cves.yml). O card inteiro leva ao write-up
+  ou, se a CVE ainda não tiver um, ao registro no cve.org.
+  Uso: {% include cartao-cve.html cve=item %}  ou, só com o essencial,
+       {% include cartao-cve.html cve=item compacto=true %}
+{%- endcomment -%}
+{%- assign c = include.cve -%}
+{%- assign c_sev = site.data.severidades[c.severidade] -%}
+<article class="card" data-tags="{{ c.grupo | slugify }}">
+  <div class="card-topo">
+    <span class="card-id">{{ c.id }}</span>
+    <span class="badge {{ c_sev.classe }}">{{ c.cvss }} {{ c_sev.rotulo | upcase }}</span>
+  </div>
+  {%- assign c_titulo = c.titulo | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+  {%- if c.artigo %}
+  <h3 class="card-titulo"><a href="{{ c.artigo | relative_url }}">{{ c_titulo }}</a></h3>
+  {%- else %}
+  <h3 class="card-titulo"><a href="https://www.cve.org/CVERecord?id={{ c.id }}" rel="noopener" target="_blank">{{ c_titulo }} &#8599;</a></h3>
+  {%- endif %}
+  <p class="card-alvo">{{ c.produto }}</p>
+  {%- unless include.compacto %}
+  <p class="card-resumo">{{ c.resumo | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+  <div class="card-pe">
+    <span>publicada em {{ c.publicada | date: "%d/%m/%Y" }} &middot; CNA {{ c.cna }}</span>
+    {%- if c.artigo %}
+    <a href="https://www.cve.org/CVERecord?id={{ c.id }}" rel="noopener" target="_blank">cve.org &#8599;</a>
+    {%- endif %}
+  </div>
+  {%- endunless %}
+</article>

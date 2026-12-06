@@ -21,7 +21,9 @@ email: fernando.bortotti@bsd.com.br
 nav:
 - title: home
   url: /
+- title: cves
+  url: /cves/
+- title: palestras
+  url: /palestras/
 - title: sobre
   url: /sobre.html
-- title: cves
-  url: /articles/cves/cves-pgadmin.html

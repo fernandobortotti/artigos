@@ -1,0 +1,14 @@
+# Palestras e eventos. A página /palestras/ e o contador da home leem daqui.
+# Links que começam com / são do próprio site; os demais são externos.
+
+- evento: BHack Conference 2026
+  titulo: "Purple Team - Mitre Caldera & BSD"
+  com: Gabriel Guedes (BSD TRUST)
+  resumo: "Uma operação de red team de ponta a ponta a partir de um FreeBSD: o MITRE Caldera emulando o adversário contra a BSDCorp, uma empresa fictícia em Docker, com o ARTEX e o RedOps no mesmo alvo. Os dois laboratórios sobem do zero com um comando."
+  links:
+    - rotulo: slides (PDF)
+      url: https://github.com/fernandobortotti/palestras-eventos/blob/main/palestras/bhack-2026-purple-team-caldera-freebsd/apresentacao.pdf
+    - rotulo: laboratórios
+      url: https://github.com/fernandobortotti/palestras-eventos/tree/main/palestras/bhack-2026-purple-team-caldera-freebsd
+    - rotulo: artigo
+      url: /articles/purple-team-caldera-freebsd/purple-team-caldera-freebsd.html

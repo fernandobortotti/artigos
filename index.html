@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{%- comment -%}
+  Home: apresentação curta, resumo das CVEs e a lista de artigos.
+  O conteúdo vem de _data/ (cves.yml, artigos.yml, palestras.yml): para publicar
+  algo novo, acrescente um item lá, sem mexer neste arquivo.
+{%- endcomment -%}
+{%- assign total_cves = site.data.cves | size -%}
+{%- assign total_artigos = site.data.artigos | size -%}
+{%- assign total_palestras = site.data.palestras | size -%}
+{%- assign cves_ordenadas = site.data.cves | sort: "cvss" | reverse -%}
+{%- assign categorias = site.data.artigos | map: "categoria" | uniq -%}
+
+<div class="hero">
+  <p class="prompt">whoami</p>
+  <p class="hero-texto">Sou o <strong>Fernando Bortotti</strong>, operador de <strong>red team</strong> e pesquisador de segurança ofensiva. Este é o meu caderno público de pesquisa: CVEs, <em>write-ups</em> e técnicas de ataque, para difundir conhecimento em segurança da informação. <span class="blink" aria-hidden="true">_</span></p>
+  <ul class="numeros">
+    <li><a href="{{ '/cves/' | relative_url }}"><strong>{{ total_cves }}</strong><span>CVEs</span></a></li>
+    <li><a href="#artigos"><strong>{{ total_artigos }}</strong><span>artigos</span></a></li>
+    <li><a href="{{ '/palestras/' | relative_url }}"><strong>{{ total_palestras }}</strong><span>{% if total_palestras == 1 %}palestra{% else %}palestras{% endif %}</span></a></li>
+  </ul>
+</div>
+
+<section class="secao" id="cves" aria-labelledby="titulo-cves">
+  <div class="secao-topo">
+    <h2 id="titulo-cves">CVEs</h2>
+    <a href="{{ '/cves/' | relative_url }}">ver as {{ total_cves }} &rarr;</a>
+  </div>
+  {% include severidade-resumo.html %}
+  <div class="card-grid compacta">
+    {%- for c in cves_ordenadas limit: 3 %}
+    {% include cartao-cve.html cve=c compacto=true %}
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="secao" id="artigos" aria-labelledby="titulo-artigos">
+  <div class="secao-topo">
+    <h2 id="titulo-artigos">Artigos</h2>
+  </div>
+
+  <div class="filtro" data-alvo="lista-artigos" role="group" aria-label="Filtrar artigos por categoria" hidden>
+    <button type="button" data-filtro="todos" aria-pressed="true">todos <span class="n">{{ total_artigos }}</span></button>
+    {%- for cat in categorias %}
+    {%- assign n = site.data.artigos | where: "categoria", cat | size %}
+    <button type="button" data-filtro="{{ cat | slugify }}" aria-pressed="false">{{ cat }} <span class="n">{{ n }}</span></button>
+    {%- endfor %}
+    <span class="filtro-status" role="status" aria-live="polite"></span>
+  </div>
+
+  <ul class="lista-artigos" id="lista-artigos">
+    {%- for a in site.data.artigos %}
+    <li data-tags="{{ a.categoria | slugify }}">
+      <span class="tag">{{ a.categoria }}</span>
+      <div>
+        <a href="{{ a.url | relative_url }}">{{ a.titulo }}</a>
+        <p>{{ a.resumo }}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

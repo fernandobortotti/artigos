@@ -26,64 +26,12 @@ Este blog é o meu caderno público de pesquisa. Aqui documento técnicas, *writ
 
 ## CVEs publicadas
 
-As vulnerabilidades que reportei de forma responsável e que receberam identificadores CVE oficiais.
+{% assign n_pg = site.data.cves | where: "grupo", "pgAdmin 4" | size %}{% assign n_wp = site.data.cves | where: "grupo", "WordPress" | size %}
+Até agora, {{ site.data.cves | size }} vulnerabilidades que reportei de forma responsável receberam identificadores CVE oficiais: {{ n_pg }} no **pgAdmin 4** e {{ n_wp }} em plugins **WordPress**.
 
-### pgAdmin 4
+{% include severidade-resumo.html %}
 
-Seis falhas na ferramenta de administração do PostgreSQL, creditadas via CNA do projeto PostgreSQL:
-
-<div class="post-list" markdown="1">
-
-| CVE | Tipo | Severidade | Análise |
-|-----|------|------------|---------|
-| [CVE-2026-12048](https://www.cve.org/CVERecord?id=CVE-2026-12048) | Stored XSS | <span class="badge crit">9.3 CRÍTICA</span> | [ler](articles/cves/cve-2026-12048-stored-xss-html-react-parser.md) |
-| [CVE-2026-12046](https://www.cve.org/CVERecord?id=CVE-2026-12046) | Auth ausente + RCE (pickle) | <span class="badge crit">9.0 CRÍTICA</span> | [ler](articles/cves/cve-2026-12046-rce-sqleditor-sem-auth.md) |
-| [CVE-2026-7819](https://www.cve.org/CVERecord?id=CVE-2026-7819) | Path traversal via symlink | <span class="badge high">8.1 ALTA</span> | [ler](articles/cves/cve-2026-7819-path-traversal-symlink.md) |
-| [CVE-2026-7818](https://www.cve.org/CVERecord?id=CVE-2026-7818) | Desserialização insegura (RCE) | <span class="badge high">7.0 ALTA</span> | [ler](articles/cves/cve-2026-7818-desserializacao-sessao.md) |
-| [CVE-2026-7820](https://www.cve.org/CVERecord?id=CVE-2026-7820) | Bypass de bloqueio de conta | <span class="badge med">6.5 MÉDIA</span> | [ler](articles/cves/cve-2026-7820-bypass-lockout.md) |
-| [CVE-2026-12047](https://www.cve.org/CVERecord?id=CVE-2026-12047) | HTML injection | <span class="badge low">3.5 BAIXA</span> | [ler](articles/cves/cve-2026-12047-html-injection-cloud.md) |
-
-</div>
-
-Veja também a [visão geral das 6 CVEs do pgAdmin 4](articles/cves/cves-pgadmin.md).
-
-### SupportCandy (WordPress)
-
-Falha de stored XSS não autenticado no plugin de helpdesk, creditada via CNA da Wordfence. Publicada em 2 de dezembro de 2026.
-
-<div class="post-list" markdown="1">
-
-| CVE | Tipo | Severidade | Análise |
-|-----|------|------------|---------|
-| [CVE-2026-133411](https://www.cve.org/CVERecord?id=CVE-2026-133411) | Stored XSS | <span class="badge high">7.2 ALTA</span> | [ler](articles/cves/cve-2026-133411-stored-xss-supportcandy.md) |
-
-</div>
-
-### GiveWP (WordPress)
-
-Leitura de recibo de doação sem autenticação, creditada via CNA da Patchstack. O registro no cve.org é de 5 de dezembro de 2026.
-
-<div class="post-list" markdown="1">
-
-| CVE | Tipo | Severidade | Análise |
-|-----|------|------------|---------|
-| [CVE-2026-141048](https://www.cve.org/CVERecord?id=CVE-2026-141048) | Autorização ausente | <span class="badge med">5.3 MÉDIA</span> | [ler](articles/cves/cve-2026-141048-givewp-recibo-sem-auth.md) |
-
-</div>
-
-### Simply Schedule Appointments (WordPress)
-
-Acesso aos agendamentos de outro cliente, creditada via CNA da Patchstack. O registro no cve.org é de 5 de dezembro de 2026.
-
-<div class="post-list" markdown="1">
-
-| CVE | Tipo | Severidade | Análise |
-|-----|------|------------|---------|
-| [CVE-2026-138497](https://www.cve.org/CVERecord?id=CVE-2026-138497) | Autorização ausente | <span class="badge med">5.4 MÉDIA</span> | [ler](articles/cves/cve-2026-138497-ssa-agendamentos.md) |
-
-</div>
-
-> Busca oficial: [cve.org → "bortotti"](https://www.cve.org/CVERecord/SearchResults?query=bortotti)
+A lista completa, com nota CVSS, resumo e análise de cada uma, está em [~/cves]({{ '/cves/' | relative_url }}). O registro oficial fica na [busca do cve.org](https://www.cve.org/CVERecord/SearchResults?query=bortotti).
 
 ## Contato
 
